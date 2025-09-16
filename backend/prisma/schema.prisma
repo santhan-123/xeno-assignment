@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Customer {
+  shopify_id        BigInt   @id
+  created_at        DateTime
+  updated_at        DateTime
+  first_name        String?
+  last_name         String?
+  orders_count      Int      @default(0)
+  state             String?
+  total_spent       Float    @default(0)
+  last_order_id     BigInt?
+  note              String?
+  verified_email    Boolean  @default(false)
+  tags              String?
+  last_order_name   String?
+  email             String?
+  phone             String?
+  currency          String?
+  admin_graphql_api_id String?
+  orders            Order[]
+}
+
+model Product {
+  shopify_id        BigInt   @id
+  title             String
+  body_html         String?
+  vendor            String?
+  product_type      String?
+  created_at        DateTime
+  handle            String?
+  updated_at        DateTime
+  published_at      DateTime?
+  published_scope   String?
+  tags              String?
+  status            String?
+  admin_graphql_api_id String?
+}
+
+model Order {
+  shopify_id        BigInt   @id
+  order_number      Int
+  created_at        DateTime
+  updated_at        DateTime
+  total_price       Float
+  currency          String?
+  financial_status  String?
+  fulfillment_status String?
+  contact_email     String?
+  name              String?
+  processed_at      DateTime?
+  tags              String?
+  test              Boolean  @default(false)
+  customer_id       BigInt?
+  customer          Customer? @relation(fields: [customer_id], references: [shopify_id])
+}
+
